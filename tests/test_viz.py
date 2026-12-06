@@ -124,3 +124,12 @@ class TestDendrogram(unittest.TestCase):
     def test_method_dendrogram(self):
         msno.dendrogram(self.simple_df, method='single')
         return plt.gcf()
+def test_plot_titles():
+    df = pd.DataFrame({
+        'A': [1, np.nan, 3, np.nan],
+        'B': [4, 5, np.nan, np.nan],
+        'C': [np.nan, 2, 3, 4]
+    })
+    assert msno.matrix(df, title="Matrix Title").get_title() == "Matrix Title"
+    assert msno.bar(df, title="Bar Title").get_title() == "Bar Title"
+    assert msno.heatmap(df, title="Heatmap Title").get_title() == "Heatmap Title"
