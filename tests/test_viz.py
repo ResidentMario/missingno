@@ -27,6 +27,26 @@ class TestMatrix(unittest.TestCase):
         np.random.seed(42)
         self.large_df = pd.DataFrame((np.random.random((250, 60)) > 0.5)).replace(False, np.nan)
 
+    def test_period_matrix_ticks(self):
+        index = pd.period_range('2024-01', periods=4, freq='M')
+        df = pd.DataFrame({'a': [1, None, 3, 4]}, index=index)
+        fig, ax = plt.subplots()
+        self.addCleanup(plt.close, fig)
+        msno.matrix(df, freq='2MS', sparkline=False, ax=ax)
+        self.assertEqual(list(ax.get_yticks()), [0, 2])
+        self.assertEqual([tick.get_text() for tick in ax.get_yticklabels()],
+                         ['2024-01-01', '2024-03-01'])
+
+    def test_timezone_aware_matrix_ticks(self):
+        index = pd.date_range('2024-03-09', periods=3, freq='D', tz='America/New_York')
+        df = pd.DataFrame({'a': [1, None, 3]}, index=index)
+        fig, ax = plt.subplots()
+        self.addCleanup(plt.close, fig)
+        msno.matrix(df, freq='D', sparkline=False, ax=ax)
+        self.assertEqual(list(ax.get_yticks()), [0, 1, 2])
+        self.assertEqual([tick.get_text() for tick in ax.get_yticklabels()],
+                         ['2024-03-09', '2024-03-10', '2024-03-11'])
+
     @pytest.mark.mpl_image_compare
     def test_simple_matrix(self):
         msno.matrix(self.simple_df)
