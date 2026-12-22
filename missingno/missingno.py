@@ -93,14 +93,10 @@ def matrix(
         ts_list = []
 
         if type(df.index) == pd.PeriodIndex:
-            ts_array = pd.date_range(df.index.to_timestamp().date[0],
-                                     df.index.to_timestamp().date[-1],
-                                     freq=freq).values
-
-            ts_ticks = pd.date_range(df.index.to_timestamp().date[0],
-                                     df.index.to_timestamp().date[-1],
-                                     freq=freq).map(lambda t:
-                                                    t.strftime('%Y-%m-%d'))
+            timestamps = df.index.to_timestamp()
+            tick_dates = pd.date_range(timestamps[0], timestamps[-1], freq=freq)
+            ts_array = tick_dates.to_period(df.index.freq)
+            ts_ticks = tick_dates.map(lambda t: t.strftime('%Y-%m-%d'))
 
         elif type(df.index) == pd.DatetimeIndex:
             ts_array = pd.date_range(df.index[0], df.index[-1],
