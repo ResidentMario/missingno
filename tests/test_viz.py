@@ -57,6 +57,14 @@ class TestMatrix(unittest.TestCase):
         msno.matrix(self.freq_df, freq='BQ')
         return plt.gcf()
 
+    def test_freq_matrix_preserves_period_index_time(self):
+        index = pd.period_range('2026-01-01 06:00', periods=60, freq='h')
+        df = pd.DataFrame({'value': np.arange(len(index))}, index=index)
+
+        ax = msno.matrix(df, freq='D', sparkline=False)
+
+        np.testing.assert_array_equal(ax.get_yticks(), [0, 24, 48])
+
     @pytest.mark.mpl_image_compare
     def test_large_matrix(self):
         msno.matrix(self.large_df)
