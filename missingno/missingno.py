@@ -378,7 +378,7 @@ def heatmap(
 
     if labels:
         sns.heatmap(corr_mat, mask=mask, cmap=cmap, ax=ax0, cbar=cbar,
-                    annot=True, annot_kws={'size': fontsize - 2},
+                    annot=True, fmt='.12g', annot_kws={'size': fontsize - 2},
                     vmin=vmin, vmax=vmax)
     else:
         sns.heatmap(corr_mat, mask=mask, cmap=cmap, ax=ax0, cbar=cbar,
