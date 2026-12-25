@@ -124,3 +124,31 @@ class TestDendrogram(unittest.TestCase):
     def test_method_dendrogram(self):
         msno.dendrogram(self.simple_df, method='single')
         return plt.gcf()
+
+
+class TestBarOrientation(unittest.TestCase):
+    def setUp(self):
+        plt.close('all')  # figures left open by the tests above
+        self.df = pd.DataFrame({c: [np.nan] * i + [1.0] * (10 - i) for i, c in enumerate('abcde', 1)})
+
+    def tearDown(self):
+        plt.close('all')
+
+    def test_horizontal_with_few_columns(self):
+        for orientation in ['left', 'top']:
+            ax = msno.bar(self.df, orientation=orientation)
+            low, high = ax.get_ylim()
+            self.assertTrue(low <= -0.5 and high >= 4.5)
+            # the counts on the right are level with their bars
+            self.assertEqual(ax.figure.axes[1].get_ylim(), (low, high))
+            plt.close('all')
+
+    def test_vertical_without_labels(self):
+        ax = msno.bar(self.df, labels=False)
+        self.assertEqual(len(ax.patches), 5)
+
+    def test_vertical_with_many_columns(self):
+        df = pd.DataFrame(np.ones((3, 55)))
+        ax = msno.bar(df, orientation='bottom')
+        low, high = ax.get_xlim()
+        self.assertTrue(low <= -0.5 and high >= 54.5)
