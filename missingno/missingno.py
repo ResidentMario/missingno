@@ -250,10 +250,13 @@ def bar(
     axes = [ax1]
 
     # Start appending elements, starting with a modified bottom x axis.
-    if labels or (labels is None and len(df.columns) <= 50):
-        ax1.set_xticklabels(
-            ax1.get_xticklabels(), rotation=label_rotation, ha='right', fontsize=fontsize
-        )
+    if orientation == 'bottom':
+        if labels or (labels is None and len(df.columns) <= 50):
+            ax1.set_xticklabels(
+                ax1.get_xticklabels(), rotation=label_rotation, ha='right', fontsize=fontsize
+            )
+        else:
+            ax1.set_xticklabels([])
 
         # Create the numerical ticks.
         ax2 = ax1.twinx()
@@ -308,6 +311,9 @@ def bar(
             # Right
             ax2.set_yticks(ax1.get_yticks())
             ax2.set_yticklabels(nullity_counts.values, fontsize=fontsize, ha='left')
+
+        # Keep the counts on the right level with their bars.
+        ax2.set_ylim(ax1.get_ylim())
 
         # Create the third axis, which displays columnar totals above the rest of the plot.
         ax3 = ax1.twiny()
